@@ -97,7 +97,7 @@
     p.style.left = (Math.random() * 100).toFixed(1) + 'vw';
 
     if (season === 'rain') {
-      const dur = 0.65 + Math.random() * 0.7;
+      const dur = 1.6 + Math.random() * 1.2;
       p.style.setProperty('--w', (1 + Math.random() * 1.2).toFixed(1) + 'px');
       p.style.setProperty('--h', (18 + Math.random() * 26).toFixed(1) + 'px');
       p.style.setProperty('--dur', dur.toFixed(2) + 's');
@@ -151,7 +151,7 @@
     if (!particlesEl) return;
 
     let count = 30;
-    if (season === 'rain') count = 55;
+    if (season === 'rain') count = 36;
     if (season === 'winter') count = 42;
     if (season === 'spring') count = 26;
     if (season === 'summer') count = 30;

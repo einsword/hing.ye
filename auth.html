@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HING | Вход и регистрация</title>
+  <meta name="description" content="Вход и регистрация в HING.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="season-rain">
+
+  <div class="page">
+
+    <header class="site-header">
+      <div class="header-left">
+        <a href="index.html" class="logo">HIN<span>G</span></a>
+        <div class="clock" id="clock">00:00</div>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="rpg.html">⚔️ RPG Арена</a>
+        <a href="auth.html" id="auth-link" class="active">Вход</a>
+        <a href="profile.html" id="profile-link" class="hidden">Профиль</a>
+        <a href="https://einsword.github.io/vibesite/" class="nav-btn" target="_blank" rel="noopener">Заказать сайт</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" aria-label="Сменить язык" title="Сменить язык">RU</button>
+        <button id="season-toggle" class="icon-btn" aria-label="Сменить сезон" title="Сменить сезон">🌧️</button>
+        <button id="menu-toggle" class="burger" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Вход в HING</h1>
+        <p>Локальный аккаунт. Пока без почты и подтверждений.</p>
+      </section>
+
+      <section class="form">
+        <div class="memory-levels" style="margin-bottom: 24px;">
+          <button class="diff-btn auth-tab active" data-tab="login" type="button">Вход</button>
+          <button class="diff-btn auth-tab" data-tab="register" type="button">Регистрация</button>
+        </div>
+
+        <form id="form-login">
+          <label>Логин
+            <input type="text" id="login-name" autocomplete="username" required>
+          </label>
+          <label>Пароль
+            <input type="password" id="login-pass" autocomplete="current-password" required>
+          </label>
+          <p class="error" id="login-error"></p>
+
+          <button type="submit" class="btn btn--primary" style="margin-top: 10px;">Войти</button>
+          <p style="font-size: 0.85rem; color: var(--text-dim); text-align: center; margin-top: 10px;">
+            Первый раз? Админ уже создан: <b>admin</b> / <b>admin</b>
+          </p>
+        </form>
+
+        <form id="form-register" class="hidden">
+          <label>Логин
+            <input type="text" id="reg-name" autocomplete="username" required minlength="3" maxlength="20">
+          </label>
+          <label>Пароль
+            <input type="password" id="reg-pass" autocomplete="new-password" required minlength="4">
+          </label>
+          <label>Пароль ещё раз
+            <input type="password" id="reg-pass2" autocomplete="new-password" required minlength="4">
+          </label>
+          <p class="error" id="reg-error"></p>
+
+          <button type="submit" class="btn btn--primary" style="margin-top: 10px;">Создать аккаунт</button>
+          <p style="font-size: 0.85rem; color: var(--text-dim); text-align: center; margin-top: 10px;">
+            Пока без почты. Привяжешь позже, когда захочешь.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 HING</p>
+    </footer>
+
+  </div>
+
+  <div id="particles"></div>
+
+  <script src="main.js" defer></script>
+  <script src="auth.js" defer></script>
+</body>
+</html>

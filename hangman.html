@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HING | Виселица</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="season-rain">
+  <div class="page">
+    <header class="site-header">
+      <div class="header-left">
+        <a href="index.html" class="logo">HIN<span>G</span></a>
+        <div class="clock" id="clock">00:00</div>
+      </div>
+      <nav class="nav" id="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="rpg.html">⚔️ RPG Арена</a>
+        <a href="auth.html" id="auth-link">Вход</a>
+        <a href="profile.html" id="profile-link" class="hidden">Профиль</a>
+        <a href="https://einsword.github.io/vibesite/" class="nav-btn" target="_blank" rel="noopener">Заказать сайт</a>
+      </nav>
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" aria-label="Сменить язык">RU</button>
+        <button id="season-toggle" class="icon-btn" aria-label="Сменить сезон">🌧️</button>
+        <button id="menu-toggle" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>🎭 Виселица</h1>
+        <p>Шесть жизней, одно слово</p>
+      </section>
+      <section class="game" style="max-width: 600px;">
+        <div class="game__panel" style="text-align: center;">
+          <canvas id="hangman-canvas" width="300" height="200" style="background: rgba(0,0,0,0.2); border-radius: 10px; margin-bottom: 20px; max-width: 100%;"></canvas>
+          <div id="hangman-word" style="font-size: 2rem; font-family: monospace; letter-spacing: 5px; margin-bottom: 20px; color: var(--accent);"></div>
+          <div id="hangman-letters" style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 20px;"></div>
+          <div id="hangman-lives" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 20px;">Жизни: 6</div>
+          <button class="btn" id="hangman-reset" style="display: none; border-color: #4ade80; color: #4ade80; margin-bottom: 20px;">Новое слово</button>
+          <br>
+          <a href="index.html" class="btn">← Назад к играм</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><p>© 2026 HING</p></footer>
+  </div>
+  <div id="particles"></div>
+  <script src="main.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="fun.js" defer></script>
+</body>
+</html>

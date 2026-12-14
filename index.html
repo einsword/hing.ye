@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HING | Игровой хаб</title>
+  <meta name="description" content="HING — твой игровой хаб. RPG Арена, мини-игры на 5 минут, профиль и достижения.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="season-rain">
+
+  <div class="page">
+    <header class="site-header">
+      <div class="header-left">
+        <a href="index.html" class="logo">HIN<span>G</span></a>
+        <div class="clock" id="clock">00:00</div>
+      </div>
+      <nav class="nav" id="main-nav">
+        <a href="index.html" class="active">Главная</a>
+        <a href="rpg.html">⚔️ RPG Арена</a>
+        <a href="auth.html" id="auth-link">Вход</a>
+        <a href="profile.html" id="profile-link" class="hidden">Профиль</a>
+        <a href="https://einsword.github.io/vibesite/" class="nav-btn" target="_blank" rel="noopener">Заказать сайт</a>
+      </nav>
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" aria-label="Сменить язык">RU</button>
+        <button id="season-toggle" class="icon-btn" aria-label="Сменить сезон">🌧️</button>
+        <button id="menu-toggle" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero hero-rpg">
+        <h1>HING RPG</h1>
+        <p>Твой путь начинается здесь. Бей монстров, собирай сеты, становись легендой.</p>
+        <a href="rpg.html" class="btn btn--primary btn-hero">🎮 Играть в RPG</a>
+      </section>
+
+      <section class="section-title">
+        <h2>🎮 Мини-игры на 5 минут</h2>
+      </section>
+
+      <section class="cards">
+        <a href="rps.html" class="card card--link">
+          <div class="card__icon">✊</div>
+          <h3>Камень-Ножницы-Бумага</h3>
+          <p>Классика. Сыграй против ИИ на удачу.</p>
+        </a>
+        <a href="hangman.html" class="card card--link">
+          <div class="card__icon">🔤</div>
+          <h3>Виселица</h3>
+          <p>Угадай слово, пока не поздно.</p>
+        </a>
+        <a href="g2048.html" class="card card--link">
+          <div class="card__icon">🧩</div>
+          <h3>2048</h3>
+          <p>Складывай числа. Дойди до 2048.</p>
+        </a>
+        <a href="memory.html" class="card card--link">
+          <div class="card__icon">🧠</div>
+          <h3>Мемори</h3>
+          <p>Найди все пары. Тренируй память.</p>
+        </a>
+        <a href="battleship.html" class="card card--link">
+          <div class="card__icon">🚢</div>
+          <h3>Морской бой</h3>
+          <p>Потопи флот ИИ. Стратегия и тактика.</p>
+        </a>
+      </section>
+
+      <section class="section-title">
+        <h2>👤 Твой профиль</h2>
+      </section>
+
+      <section class="game" style="max-width: 600px; padding-top: 0; display: flex; justify-content: center;">
+        <!-- Жёстко центрируем контейнер -->
+        <div class="game__panel" id="profile-widget" style="width: 100%; max-width: 400px; text-align: center;">
+          <p style="text-align: center;">Загрузка профиля...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><p>© 2026 HING</p></footer>
+  </div>
+
+  <div id="particles"></div>
+  <script src="main.js" defer></script>
+  <script src="auth.js" defer></script>
+</body>
+</html>

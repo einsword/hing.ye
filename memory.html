@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HING | Парочки</title>
+  <meta name="description" content="Парочки — найди все пары эмодзи. Тренировка памяти.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="season-rain">
+
+  <div class="page">
+
+    <header class="site-header">
+      <div class="header-left">
+        <a href="index.html" class="logo">HIN<span>G</span></a>
+        <div class="clock" id="clock">00:00</div>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="rpg.html">⚔️ RPG Арена</a>
+        <a href="auth.html" id="auth-link">Вход</a>
+        <a href="profile.html" id="profile-link" class="hidden">Профиль</a>
+        <a href="https://einsword.github.io/vibesite/" class="nav-btn" target="_blank" rel="noopener">Заказать сайт</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" aria-label="Сменить язык" title="Сменить язык">RU</button>
+        <button id="season-toggle" class="icon-btn" aria-label="Сменить сезон" title="Сменить сезон">🌧️</button>
+        <button id="menu-toggle" class="burger" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>🧠 Парочки</h1>
+        <p>Найди все пары эмодзи</p>
+      </section>
+
+      <section class="game">
+        <div class="game__panel">
+
+          <div class="memory-levels">
+            <button class="diff-btn active" data-size="4">Легко</button>
+            <button class="diff-btn" data-size="6">Средне</button>
+            <button class="diff-btn" data-size="8">Сложно</button>
+          </div>
+
+          <p class="game__hint">Открывай по две карточки за ход. Если не совпали — они закроются.</p>
+
+          <p class="game__status" id="memory-moves">Ходы: 0</p>
+
+          <div id="memory-board"></div>
+
+          <div class="game__controls">
+            <button class="btn" id="memory-reset">Заново</button>
+            <a href="index.html" class="btn">← Назад к играм</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 HING</p>
+    </footer>
+
+  </div>
+
+  <div id="particles"></div>
+
+  <script src="main.js" defer></script>
+  <script src="fun.js" defer></script>
+  <script src="auth.js" defer></script>
+</body>
+</html>

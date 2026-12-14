@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HING | Морской бой</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="season-rain">
+  <div class="page">
+    <header class="site-header">
+      <div class="header-left">
+        <a href="index.html" class="logo">HIN<span>G</span></a>
+        <div class="clock" id="clock">00:00</div>
+      </div>
+      <nav class="nav" id="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="rpg.html">⚔️ RPG Арена</a>
+        <a href="auth.html" id="auth-link">Вход</a>
+        <a href="profile.html" id="profile-link" class="hidden">Профиль</a>
+        <a href="https://einsword.github.io/vibesite/" class="nav-btn" target="_blank" rel="noopener">Заказать сайт</a>
+      </nav>
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" aria-label="Сменить язык">RU</button>
+        <button id="season-toggle" class="icon-btn" aria-label="Сменить сезон">🌧️</button>
+        <button id="menu-toggle" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>🚢 Морской бой</h1>
+        <p>Потопи флот ИИ</p>
+      </section>
+      <section class="game" style="max-width: 900px;">
+        <div class="game__panel">
+          <p style="text-align: center; margin-bottom: 20px; color: var(--text-dim);">
+            Твой флот слева, врага — справа. Попал — ходишь ещё, промахнулся — ходит ИИ.
+          </p>
+          
+          <div class="battle-container">
+            <div>
+              <h3 style="text-align: center; margin-bottom: 10px; color: var(--accent);">Твой флот</h3>
+              <div id="player-board" class="battle-grid"></div>
+            </div>
+            <div>
+              <h3 style="text-align: center; margin-bottom: 10px; color: var(--accent);">Флот противника</h3>
+              <div id="enemy-board" class="battle-grid"></div>
+            </div>
+          </div>
+
+          <div id="battleship-status" style="text-align: center; font-size: 1.1rem; font-weight: bold; margin: 20px 0; color: var(--accent);">Сначала расставь все корабли!</div>
+          
+          <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+            <button class="btn" id="battleship-random">🎲 Рандом</button>
+            <button class="btn btn--primary" id="battleship-start">⚔️ В бой!</button>
+            <button class="btn" id="battleship-reset" style="border-color: #ff7a7a; color: #ff7a7a;">🔄 Сброс</button>
+          </div>
+          
+          <div style="text-align: center;">
+            <a href="index.html" class="btn">← Назад к играм</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><p>© 2026 HING</p></footer>
+  </div>
+  <div id="particles"></div>
+  <script src="main.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="fun.js" defer></script>
+</body>
+</html>

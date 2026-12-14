@@ -1393,3 +1393,69 @@ body.season-darkfantasy .card-back {
 #particles {
   z-index: 0 !important;
 }
+/* ========== ЧАСТИЦЫ: ПЕРЕКРЫВАЕМ КНОПКАМИ (ПЛОТНОЕ СТЕКЛО) ========== */
+:root {
+  --surface: rgba(15, 22, 38, 0.92);
+  --surface-2: rgba(22, 32, 54, 0.92);
+}
+body.season-rain { --surface: rgba(15, 22, 38, 0.92); --surface-2: rgba(22, 32, 54, 0.92); }
+body.season-winter { --surface: rgba(16, 25, 42, 0.92); --surface-2: rgba(24, 36, 58, 0.92); }
+body.season-spring { --surface: rgba(26, 17, 34, 0.92); --surface-2: rgba(38, 24, 48, 0.92); }
+body.season-summer { --surface: rgba(30, 21, 12, 0.92); --surface-2: rgba(44, 31, 18, 0.92); }
+body.season-darkfantasy { --surface: rgba(26, 13, 13, 0.94); --surface-2: rgba(38, 18, 18, 0.94); }
+
+/* Фон чуть приглушаем */
+#particles {
+  z-index: 0 !important;
+  opacity: 0.55;
+}
+.particle.particle--rain {
+  background: linear-gradient(to bottom, rgba(140, 200, 255, 0), rgba(140, 200, 255, 0.45), rgba(200, 230, 255, 0.75)) !important;
+  box-shadow: 0 0 4px rgba(120, 190, 255, 0.3) !important;
+}
+
+/* Кнопки, локации, табы, панели — плотное морозное стекло */
+.btn {
+  background: var(--surface) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.btn.btn--primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+body.rpg-mode #btn-attack {
+  background: #ff7a7a !important;
+  border-color: #ff7a7a !important;
+  color: #05070a !important;
+}
+.hub-loc-btn,
+.hub-loc-btn:hover:not(:disabled) {
+  background: linear-gradient(145deg, var(--surface-2), var(--surface)) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.rpg-status-bar {
+  background: var(--surface) !important;
+}
+.rpg-tab {
+  background: var(--surface) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.rpg-tab.active {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  border-color: var(--accent) !important;
+}
+.class-block {
+  background: var(--surface) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.game__panel {
+  background: var(--surface) !important;
+}
+.equip-slot {
+  background: var(--surface) !important;
+}

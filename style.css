@@ -1389,3 +1389,7 @@ body.season-darkfantasy .card-back {
   margin-top: 4px;
   font-weight: 400;
 }
+/* ========== ЧАСТИЦЫ В ФОНЕ (ПОД ИНТЕРФЕЙСОМ) ========== */
+#particles {
+  z-index: 0 !important;
+}

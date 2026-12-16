@@ -1459,56 +1459,113 @@ body.rpg-mode #btn-attack {
 .equip-slot {
   background: var(--surface) !important;
 }
-/* ========== ФИНАЛЬНЫЙ ПАКЕТ: ТОП-БАР, МАНА, МЕНЮ ШМОТА, ИНВЕНТАРЬ В БОЮ ========== */
-.rpg-top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 14px;
-  margin-bottom: 10px;
-  background: var(--surface);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+/* ========== ФИКС: ЧИТАЕМЫЙ ТЕКСТ НА АКТИВНЫХ ТАБАХ/КНОПКАХ ========== */
+.bag-tab-btn.active,
+.diff-btn.active,
+.rpg-tab.active,
+.shop-type-tab.active,
+.forge-filter-btn.active,
+.shop-filter-btn.active,
+.auth-tab.active {
+  color: #fff !important;
+}
+/* ========== НОВОЕ: АНОМАЛИЯ, ПОБЕГ, ПРОЧНОСТЬ, СПИРИТЫ ========== */
+#btn-anomaly:hover:not(:disabled) {
+  background: rgba(255, 77, 77, 0.12) !important;
+  border-color: #ff4d4d !important;
+  box-shadow: 0 0 28px rgba(255, 77, 77, 0.55) !important;
+  transform: translateY(-2px);
+}
+
+#btn-flee {
+  background: rgba(255, 209, 102, 0.08) !important;
+}
+#btn-flee:hover:not(:disabled) {
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.4) !important;
+}
+
+/* Индикатор прочности на предмете */
+.durability-badge {
+  display: inline-block;
+  font-size: 0.65rem;
   font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
 }
-.top-lvl {
-  font-size: 0.95rem;
-  color: var(--accent);
-  text-shadow: 0 0 12px var(--accent-glow);
+.durability-badge--ok { color: #4ade80; border: 1px solid #4ade80; }
+.durability-badge--warn { color: #fbbf24; border: 1px solid #fbbf24; }
+.durability-badge--low { color: #ff7a7a; border: 1px solid #ff7a7a; animation: durPulse 1.4s infinite; }
+@keyframes durPulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 122, 122, 0.4); }
+  50% { box-shadow: 0 0 12px rgba(255, 122, 122, 0.9); }
 }
-.top-currency {
+
+/* HP спирита в бою (мини-полоска под ником героя) */
+.spirit-hp-list {
   display: flex;
-  gap: 14px;
-  font-size: 0.9rem;
-  color: var(--text);
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  width: 100%;
 }
-.top-currency b { color: #fbbf24; }
-.top-currency span:last-child b { color: #a78bfa; }
-
-/* Суживаем строки статус-бара */
-.status-label { font-size: 0.7rem !important; }
-.status-val { font-size: 0.8rem !important; font-weight: 600 !important; }
-.status-item { gap: 6px !important; }
-.status-bar-bg { height: 6px !important; }
-
-/* Мана */
-.mana-fill { background: linear-gradient(90deg, #6aa9ff, #3b82f6); }
-#p-mana-text { color: #93c5fd; }
-
-/* Кнопка-меню в слоте */
-.equip-slot .btn { min-width: 28px; }
-
-/* Модалка меню шмота */
-#item-menu-modal .game__controls .btn { width: 100%; }
-
-/* Инвентарь в бою */
-#bag-fight-content .bag-item { margin-bottom: 8px; }
-#bag-fight-content .fight-bag-section-title {
-  font-size: 0.85rem;
+.spirit-hp-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
   color: var(--text-dim);
-  margin: 10px 0 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+}
+.spirit-hp-row .spirit-hp-emoji { font-size: 0.9rem; }
+.spirit-hp-bar-bg {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.spirit-hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+  border-radius: 3px;
+  transition: width 0.25s ease;
+}
+.spirit-hp-row.is-dead { opacity: 0.4; }
+.spirit-hp-row.is-dead .spirit-hp-bar-fill { background: #555; }
+
+/* Слоты шмота спирита (в карточке спирита) */
+.spirit-gear-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.spirit-gear-slot {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: var(--glass);
+  border: 2px dashed var(--glass-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.spirit-gear-slot:hover { border-color: var(--accent); transform: scale(1.06); }
+.spirit-gear-slot.is-filled { border-style: solid; }
+
+/* Модалка воскрешения спирита */
+#spirit-revive-modal .loot-modal__box { border-color: #4ade80; box-shadow: 0 0 30px rgba(74, 222, 128, 0.35); }
+#spirit-revive-modal h3 { color: #4ade80; }
+
+/* Парагон в топ-баре */
+#top-paragon { color: #f472b6; }
+
+/* Вкладка «Спириты» в рюкзаке — немного шире остальных на мобилке */
+@media (max-width: 768px) {
+  .bag-tabs { flex-wrap: wrap; }
+  .bag-tab-btn { flex: 1 1 30%; font-size: 0.78rem; padding: 7px 6px; }
 }

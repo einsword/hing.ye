@@ -41,6 +41,7 @@
           <div class="top-currency">
             <span>💰 <b id="top-gold">0</b></span>
             <span>🎰 <b id="top-tickets">0</b></span>
+            <span>✨ <b id="top-paragon">P0</b></span>
           </div>
         </div>
 
@@ -64,6 +65,7 @@
             <button class="btn hub-loc-btn" data-loc="castle">🏰 В Замок</button>
             <button class="btn hub-loc-btn" data-loc="abyss" style="border-color: #8b5cf6; color: #8b5cf6;">🌀 Руины Бездны</button>
           </div>
+          <button class="btn hub-loc-btn" id="btn-anomaly" style="display:none; width:100%; margin-bottom:12px; border-color:#ff4d4d; color:#ff4d4d; box-shadow:0 0 18px rgba(255,77,77,0.35);">🌌 Аномалия Бездны (80+)</button>
 
           <div class="hub-utility-row">
             <button class="btn" id="btn-rest" style="border-color: #a78bfa; color: #a78bfa;">⏳ Отдых (5:00)</button>
@@ -83,13 +85,11 @@
           <div class="rpg-panel active" id="panel-hero">
             <div class="game__panel">
               <h3 style="text-align: center; margin-top: 0; color: var(--accent);">Экипировка</h3>
-
               <div class="class-block" id="class-block">
                 <span id="class-current-label" class="class-current-label"></span>
                 <button class="btn btn--primary" id="btn-choose-class" style="display: none;">🎭 Выбрать класс</button>
                 <button class="btn" id="btn-change-class" style="display: none;">🔄 Сменить класс (5000 💰)</button>
               </div>
-
               <div class="equip-slots" id="equip-slots"></div>
             </div>
           </div>
@@ -98,15 +98,12 @@
             <div class="game__panel">
               <h3 style="text-align: center; margin-top: 0; color: var(--accent);">Зелья и Ресурсы</h3>
               <div class="shop-grid" id="shop-potions-list"></div>
-
               <h3 style="text-align: center; margin-top: 30px; color: var(--accent);">Снаряжение</h3>
-
               <div class="shop-type-tabs" id="shop-type-tabs">
                 <button class="btn shop-type-tab active" data-type="weapon">⚔️ Оружие</button>
                 <button class="btn shop-type-tab" data-type="armor">🛡️ Броня</button>
                 <button class="btn shop-type-tab" data-type="accessory">💍 Аксессуары</button>
               </div>
-
               <div class="forge-filters">
                 <div class="forge-filter-group" id="shop-class-filter">
                   <button class="btn shop-filter-btn active" data-shop-filter="all">Все</button>
@@ -114,11 +111,10 @@
                   <button class="btn shop-filter-btn" data-shop-filter="assassin">🗡️ Убийца</button>
                   <button class="btn shop-filter-btn" data-shop-filter="mage">🔮 Маг</button>
                   <button class="btn shop-filter-btn" data-shop-filter="hunter">🏹 Охотник</button>
-                  <button class="btn shop-filter-btn" data-shop-filter="doctor">⛑️ Шаман</button>
+                  <button class="btn shop-filter-btn" data-shop-filter="doctor">🧙 Шаман</button>
                   <button class="btn shop-filter-btn" data-shop-filter="necromancer">💀 Некромант</button>
                 </div>
               </div>
-
               <div id="shop-gear-list"></div>
             </div>
           </div>
@@ -133,7 +129,7 @@
                   <button class="btn forge-filter-btn" data-filter="assassin">🗡️ Убийца</button>
                   <button class="btn forge-filter-btn" data-filter="mage">🔮 Маг</button>
                   <button class="btn forge-filter-btn" data-filter="hunter">🏹 Охотник</button>
-                  <button class="btn forge-filter-btn" data-filter="doctor">⛑️ Шаман</button>
+                  <button class="btn forge-filter-btn" data-filter="doctor">🧙 Шаман</button>
                   <button class="btn forge-filter-btn" data-filter="necromancer">💀 Некромант</button>
                 </div>
                 <div class="forge-filter-group" id="forge-slot-filter">
@@ -159,6 +155,7 @@
               <div class="bag-tabs">
                 <button class="btn bag-tab-btn active" data-bag-tab="gear">🛡️ Снаряжение</button>
                 <button class="btn bag-tab-btn" data-bag-tab="resources">📦 Ресурсы</button>
+                <button class="btn bag-tab-btn" data-bag-tab="spirits">🐾 Спириты</button>
               </div>
               <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
                 <button class="btn" id="btn-sell-all-resources" style="border-color: #fbbf24; color: #fbbf24;">💰 Продать весь мусор</button>
@@ -191,12 +188,10 @@
               <div id="spirits-list" class="spirits-list"></div>
             </div>
           </div>
-
         </div>
 
         <div id="screen-fight" class="screen">
           <div class="game__panel" style="background: transparent; border: none; padding: 0;">
-
             <div class="fight-location" id="fight-location">Лес</div>
             <div id="buffs-container" class="buffs-container"></div>
 
@@ -245,26 +240,157 @@
               <button class="btn" id="btn-bag-fight" style="border-color: #6aa9ff; color: #6aa9ff;">🎒</button>
               <button class="btn" id="btn-auto" style="border-color: #fbbf24; color: #fbbf24;">⚡ Авто</button>
               <button class="btn" id="btn-run" style="border-color: #ff7a7a; color: #ff7a7a;">🏠 В Деревню</button>
+              <button class="btn" id="btn-flee" style="display:none; border-color:#ffd166; color:#ffd166;">🏃 Сбежать (50%)</button>
             </div>
 
             <div class="fight-actions fight-actions--abilities" id="class-abilities" style="display: none;"></div>
           </div>
         </div>
-
       </section>
     </main>
     <footer class="site-footer"><p>© 2026 HING</p></footer>
   </div>
 
-  <div id="loot-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="potion-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="class-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="spirit-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="sharp-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="boss-win-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="sell-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="buy-potion-modal" class="loot-modal hidden">... (без изменений) ...</div>
-  <div id="settings-modal" class="loot-modal hidden">... (без изменений) ...</div>
+  <div id="loot-modal" class="loot-modal hidden">
+    <div class="loot-modal__box">
+      <h3>🎁 Трофей!</h3>
+      <div id="loot-item-display" class="loot-modal__item">📦</div>
+      <div class="game__controls">
+        <button class="btn btn--primary" id="btn-loot-take">Забрать</button>
+        <button class="btn" id="btn-loot-skip" style="border-color: #ff7a7a; color: #ff7a7a;">Выбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="potion-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 400px; width: 90%;">
+      <h3>🧪 Выбери зелье</h3>
+      <div id="potion-list" class="potion-list"></div>
+      <div class="game__controls" style="margin-top: 16px;">
+        <button class="btn" id="btn-potion-cancel" style="border-color: #ff7a7a; color: #ff7a7a;">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="class-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 600px; width: 90%;">
+      <h3>🎭 Выбор класса</h3>
+      <p style="margin-bottom: 16px; color: var(--text-dim);">Выбери свой путь. Сменить можно раз в день за 5000 💰.</p>
+      <div id="class-list" class="class-list"></div>
+      <div class="game__controls" style="margin-top: 16px;">
+        <button class="btn" id="btn-class-cancel" style="border-color: #ff7a7a; color: #ff7a7a;">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="spirit-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 500px; width: 90%;">
+      <h3>🐾 Выбери питомца</h3>
+      <div id="spirit-pick-list" class="spirit-pick-list"></div>
+      <div class="game__controls" style="margin-top: 16px;">
+        <button class="btn" id="btn-spirit-cancel" style="border-color: #ff7a7a; color: #ff7a7a;">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sharp-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 400px; width: 90%;">
+      <h3>⚡ Заточка предмета</h3>
+      <p id="sharp-item-name" style="font-weight: bold; color: #a855f7; margin-bottom: 10px;">Предмет</p>
+      <p style="margin-bottom: 10px;">Текущая заточка: <b id="sharp-current">0</b></p>
+      <p style="margin-bottom: 10px;">Стоимость: <b id="sharp-cost">10</b> ✨ Пыли Древних</p>
+      <p style="margin-bottom: 20px;">У тебя: <b id="sharp-dust">0</b> ✨</p>
+      <div class="game__controls">
+        <button class="btn" id="btn-sharp-do" style="border-color: #a855f7; color: #a855f7;">Точить</button>
+        <button class="btn" id="btn-sharp-cancel" style="border-color: #ff7a7a; color: #ff7a7a;">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="boss-win-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 450px; width: 90%; border-color: #ef4444; box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);">
+      <div style="font-size: 4rem; margin-bottom: 10px;">👑</div>
+      <h3 style="color: #ef4444; font-size: 1.5rem; margin-bottom: 5px;">БОСС ПОВЕРЖЕН!</h3>
+      <p id="boss-win-name" style="color: var(--text); font-weight: bold; margin-bottom: 15px;">Волк-Альфа</p>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+        <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 10px;">Твоя добыча:</p>
+        <div id="boss-win-loot" style="font-size: 1.1rem; color: #fbbf24;"></div>
+      </div>
+      <button class="btn btn--primary" id="btn-boss-close" style="width: 100%;">Забрать и продолжить</button>
+    </div>
+  </div>
+
+  <div id="sell-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 380px; width: 90%;">
+      <h3>💰 Продажа</h3>
+      <p id="sell-item-name" style="margin-bottom: 10px; font-weight: bold;"></p>
+      <p style="margin-bottom: 10px;">Цена за 1 шт: <b id="sell-item-price">0</b> 💰</p>
+      <div class="sell-qty-row">
+        <button class="btn" id="sell-qty-minus">−</button>
+        <input type="number" id="sell-qty-input" value="1" min="1">
+        <button class="btn" id="sell-qty-plus">+</button>
+        <button class="btn" id="sell-qty-max">Макс</button>
+      </div>
+      <p style="margin: 12px 0;">Итого: <b id="sell-total">0</b> 💰</p>
+      <div class="game__controls">
+        <button class="btn btn--primary" id="btn-sell-confirm">Продать</button>
+        <button class="btn" id="btn-sell-cancel" style="border-color: #ff7a7a; color: #ff7a7a;">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="buy-potion-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 380px; width: 90%;">
+      <h3>🧪 Покупка зелья</h3>
+      <p id="buy-potion-name" style="margin-bottom: 10px; font-weight: bold;"></p>
+      <p style="margin-bottom: 10px;">Цена за 1 шт: <b id="buy-potion-price">0</b> 💰</p>
+      <div class="sell-qty-row">
+        <button class="btn" id="buy-qty-minus">−</button>
+        <input type="number" id="buy-qty-input" value="1" min="1">
+        <button class="btn" id="buy-qty-plus">+</button>
+        <button class="btn" id="buy-qty-max">Макс</button>
+      </div>
+      <p style="margin: 12px 0;">Итого: <b id="buy-total">0</b> 💰</p>
+      <div class="game__controls">
+        <button class="btn btn--primary" id="btn-buy-confirm">Купить</button>
+        <button class="btn" id="btn-buy-cancel" style="border-color: #ff7a7a; color: #ff7a7a;">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 520px; width: 90%;">
+      <h3>⚙️ Настройки</h3>
+      <div class="settings-list">
+        <label class="settings-row"><span>Авто-продажа мусора после боя</span><input type="checkbox" id="set-autosell"></label>
+        <label class="settings-row"><span>Авто-лут при автобое</span><input type="checkbox" id="set-autoloot" checked></label>
+        <label class="settings-row"><span>Компактный лог боя</span><input type="checkbox" id="set-compactlog"></label>
+        <label class="settings-row"><span>Авто-зелье</span><input type="checkbox" id="set-autopotion"></label>
+        <label class="settings-row"><span>Порог HP для авто-зелья</span>
+          <select id="set-autopotion-threshold" class="btn" style="padding: 6px 10px;">
+            <option value="20">20%</option><option value="30" selected>30%</option><option value="50">50%</option>
+          </select>
+        </label>
+      </div>
+      <hr style="margin: 16px 0; border-color: var(--glass-border);">
+      <div class="settings-save-block">
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 8px;">Сохранение прогресса</p>
+        <textarea id="save-export" rows="3" readonly style="width:100%; background:rgba(0,0,0,0.25); border:1px solid var(--glass-border); border-radius:10px; color:var(--text); padding:8px; font-size:0.75rem; resize:vertical;"></textarea>
+        <div class="game__controls" style="margin-top: 8px;">
+          <button class="btn" id="btn-copy-save">Скопировать</button>
+          <button class="btn" id="btn-import-save-open">Импорт</button>
+        </div>
+        <div id="import-save-block" class="hidden" style="margin-top: 8px;">
+          <textarea id="save-import" rows="3" placeholder="Вставь сохранение сюда" style="width:100%; background:rgba(0,0,0,0.25); border:1px solid var(--glass-border); border-radius:10px; color:var(--text); padding:8px; font-size:0.75rem; resize:vertical;"></textarea>
+          <button class="btn btn--primary" id="btn-import-save" style="margin-top: 8px;">Загрузить</button>
+        </div>
+        <button class="btn" id="btn-reset-save" style="margin-top: 12px; border-color:#ff7a7a; color:#ff7a7a; width:100%;">🗑️ Сбросить прогресс</button>
+      </div>
+      <div class="game__controls" style="margin-top: 16px;">
+        <button class="btn btn--primary" id="btn-settings-close" style="width:100%;">Закрыть</button>
+      </div>
+    </div>
+  </div>
 
   <div id="item-menu-modal" class="loot-modal hidden">
     <div class="loot-modal__box" style="max-width: 320px; width: 90%;">
@@ -272,6 +398,7 @@
       <p id="item-menu-name" style="font-weight:bold; margin-bottom:12px;"></p>
       <div class="game__controls" style="flex-direction:column; gap:8px;">
         <button class="btn" id="btn-item-sharp" style="border-color:#a855f7; color:#a855f7;">⚡ Точить</button>
+        <button class="btn" id="btn-item-repair" style="border-color:#4ade80; color:#4ade80;">🔧 Ремонт</button>
         <button class="btn" id="btn-item-unequip" style="border-color:#ff7a7a; color:#ff7a7a;">🗑 Снять</button>
         <button class="btn" id="btn-item-discard" style="border-color:#ff7a7a; color:#ff7a7a;">❌ Выбросить</button>
         <button class="btn" id="btn-item-cancel">Отмена</button>
@@ -285,6 +412,17 @@
       <div id="bag-fight-content" style="max-height: 60vh; overflow-y:auto; margin-bottom:16px;"></div>
       <div class="game__controls">
         <button class="btn" id="btn-bag-fight-close" style="border-color:#ff7a7a; color:#ff7a7a;">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="spirit-revive-modal" class="loot-modal hidden">
+    <div class="loot-modal__box" style="max-width: 340px; width: 90%;">
+      <h3>🐾 Спирит пал</h3>
+      <p id="spirit-revive-text" style="margin-bottom: 16px;"></p>
+      <div class="game__controls" style="flex-direction:column; gap:8px;">
+        <button class="btn" id="btn-spirit-revive" style="border-color:#4ade80; color:#4ade80;">Воскресить (1 🧪)</button>
+        <button class="btn" id="btn-spirit-no-revive" style="border-color:#ff7a7a; color:#ff7a7a;">Не воскрешать</button>
       </div>
     </div>
   </div>

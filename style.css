@@ -1459,3 +1459,56 @@ body.rpg-mode #btn-attack {
 .equip-slot {
   background: var(--surface) !important;
 }
+/* ========== ФИНАЛЬНЫЙ ПАКЕТ: ТОП-БАР, МАНА, МЕНЮ ШМОТА, ИНВЕНТАРЬ В БОЮ ========== */
+.rpg-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-weight: 700;
+}
+.top-lvl {
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+.top-currency {
+  display: flex;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.top-currency b { color: #fbbf24; }
+.top-currency span:last-child b { color: #a78bfa; }
+
+/* Суживаем строки статус-бара */
+.status-label { font-size: 0.7rem !important; }
+.status-val { font-size: 0.8rem !important; font-weight: 600 !important; }
+.status-item { gap: 6px !important; }
+.status-bar-bg { height: 6px !important; }
+
+/* Мана */
+.mana-fill { background: linear-gradient(90deg, #6aa9ff, #3b82f6); }
+#p-mana-text { color: #93c5fd; }
+
+/* Кнопка-меню в слоте */
+.equip-slot .btn { min-width: 28px; }
+
+/* Модалка меню шмота */
+#item-menu-modal .game__controls .btn { width: 100%; }
+
+/* Инвентарь в бою */
+#bag-fight-content .bag-item { margin-bottom: 8px; }
+#bag-fight-content .fight-bag-section-title {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin: 10px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
